@@ -1,0 +1,1577 @@
+<!-- ===================================================================== -->
+<!-- RITHVI EVENT MANAGEMENT — ELEMENTOR HTML WIDGET READY SNIPPET         -->
+<!-- Tip: Set Elementor Page Layout to "Elementor Canvas" for full-bleed   -->
+<!-- ===================================================================== -->
+
+<!-- Google Fonts: Cormorant Garamond & Inter -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Tailwind CSS CDN (Preflight disabled so WordPress/Elementor styles stay intact) -->
+<script src="https://cdn.tailwindcss.com" id="rithvi-tailwind-cdn"></script>
+
+<!-- Tailwind Custom Brown & Gold Luxury Palette -->
+<script>
+    (function configureRithviTailwind() {
+        function applyConfig() {
+            if (typeof tailwind !== 'undefined') {
+                tailwind.config = {
+                    corePlugins: { preflight: false },
+                    theme: {
+                        extend: {
+                            fontFamily: {
+                                sans: ['Inter', 'system-ui', 'sans-serif'],
+                                serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+                            },
+                            colors: {
+                                espressoDark: '#190D08',
+                                espresso: '#28150E',
+                                mahogany: '#3D2116',
+                                cocoa: '#593322',
+                                caramel: '#8C583A',
+                                cream: '#FDF7EC',
+                                champagne: '#F6E8CF',
+                                goldDeep: '#B37B1D',
+                                gold: '#D49E35',
+                                goldBright: '#F2CE74',
+                                goldSoft: '#FFF3D4',
+                            }
+                        }
+                    }
+                };
+            }
+        }
+        applyConfig();
+        var cdnScript = document.getElementById('rithvi-tailwind-cdn');
+        if (cdnScript) cdnScript.addEventListener('load', applyConfig);
+    })();
+</script>
+
+<!-- Scoped Zero-Specificity Reset + Custom Animations for Elementor -->
+<style>
+    html {
+        scroll-behavior: smooth;
+    }
+
+    /* Zero-specificity reset scoped strictly to #rithvi-app so Elementor UI is untouched */
+    :where(#rithvi-app, #rithvi-app *, #rithvi-app *::before, #rithvi-app *::after) {
+        box-sizing: border-box;
+        border-width: 0;
+        border-style: solid;
+        border-color: currentColor;
+    }
+    :where(#rithvi-app h1, #rithvi-app h2, #rithvi-app h3, #rithvi-app p) {
+        margin: 0;
+    }
+    :where(#rithvi-app a) {
+        color: inherit;
+        text-decoration: none;
+    }
+    /* Override WordPress/Elementor default blue link color on navigation menus */
+    #rithvi-app header nav a,
+    #rithvi-app #mobile-menu .mobile-nav-link {
+        color: #F2CE74 !important;
+    }
+    #rithvi-app header nav a:hover,
+    #rithvi-app #mobile-menu .mobile-nav-link:hover {
+        color: #FFF3D4 !important;
+    }
+    :where(#rithvi-app button) {
+        background-color: transparent;
+        background-image: none;
+        cursor: pointer;
+    }
+    :where(#rithvi-app img, #rithvi-app svg) {
+        display: block;
+        max-width: 100%;
+    }
+
+    /* Metallic Gold Shimmer Text */
+    .text-gold-gradient {
+        background: linear-gradient(120deg, #D49E35 0%, #FFF0BA 45%, #D49E35 70%, #F2CE74 100%);
+        background-size: 220% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: goldShimmer 5s linear infinite;
+    }
+
+    @keyframes goldShimmer {
+        0% { background-position: 0% center; }
+        100% { background-position: 220% center; }
+    }
+
+    /* Floating Micro-Animation */
+    @keyframes floatSlow {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+    }
+    .animate-float {
+        animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    /* Infinite Marquee Animation */
+    @keyframes marqueeScroll {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+        display: flex;
+        width: max-content;
+        animation: marqueeScroll 28s linear infinite;
+    }
+    .animate-marquee:hover {
+        animation-play-state: paused;
+    }
+
+    /* Scroll Reveal Classes */
+    .reveal {
+        opacity: 0;
+        transform: translateY(32px);
+        transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 100ms; }
+    .reveal-delay-2 { transition-delay: 200ms; }
+    .reveal-delay-3 { transition-delay: 300ms; }
+
+    /* Golden Button Sheen Sweep */
+    .btn-sheen {
+        position: relative;
+        overflow: hidden;
+    }
+    .btn-sheen::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -120%;
+        width: 80%;
+        height: 100%;
+        background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+        transition: left 0.65s ease;
+    }
+    .btn-sheen:hover::after {
+        left: 140%;
+    }
+
+    /* Hero Slide Progress Bar */
+    @keyframes slideProgress {
+        from { width: 0%; }
+        to { width: 100%; }
+    }
+    .hero-progress-bar {
+        animation: slideProgress 6s linear forwards;
+    }
+
+    /* Hide Scrollbar on Horizontal Carousels */
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+</style>
+
+<div id="rithvi-app" class="relative w-full bg-espressoDark text-cream font-sans antialiased selection:bg-gold selection:text-espressoDark overflow-x-hidden">
+
+    <!-- Top Golden Scroll Progress Indicator -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-goldDeep via-goldBright to-gold z-50 transition-all duration-150" style="width: 0%;"></div>
+
+    <!-- Custom Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none" aria-live="polite"></div>
+
+    <!-- ===================================================================== -->
+    <!-- STICKY NAVIGATION BAR                                                 -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 w-full bg-espressoDark/90 backdrop-blur-xl border-b border-gold/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 h-20 flex items-center justify-between gap-4">
+            <!-- Brand Logo -->
+            <a href="#hero" class="flex items-center gap-3 group shrink-0">
+                <div class="relative w-12 h-12 rounded-full p-0.5 bg-gradient-to-br from-goldBright via-gold to-goldDeep shadow-lg overflow-hidden shrink-0 group-hover:scale-105 transition-transform">
+                    <img src="IMG-20261128-WA0009.jpg"
+                         alt="Rithvi Event Management Logo"
+                         onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                         class="w-full h-full rounded-full object-cover bg-[#3A0505]">
+                    <!-- Matching Maroon & Gold Medallion Fallback -->
+                    <svg viewBox="0 0 100 100" class="hidden w-full h-full rounded-full" aria-hidden="true">
+                        <defs>
+                            <radialGradient id="rithviMaroonNav" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#6B0A0A"/>
+                                <stop offset="100%" stop-color="#2A0303"/>
+                            </radialGradient>
+                            <linearGradient id="rithviGoldNav" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FFF0BA"/>
+                                <stop offset="50%" stop-color="#D49E35"/>
+                                <stop offset="100%" stop-color="#F2CE74"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="50" cy="50" r="49" fill="url(#rithviMaroonNav)" stroke="url(#rithviGoldNav)" stroke-width="2.5"/>
+                        <circle cx="50" cy="50" r="42" fill="none" stroke="url(#rithviGoldNav)" stroke-width="0.9" stroke-dasharray="2 2"/>
+                        <text x="50" y="57" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="30" fill="url(#rithviGoldNav)">Rithvi</text>
+                        <text x="50" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="6.5" letter-spacing="1.2" fill="#F2CE74">EVENTS</text>
+                    </svg>
+                </div>
+                <div>
+                    <span class="block text-base sm:text-lg font-semibold tracking-[0.2em] uppercase text-goldBright leading-none">Rithvi</span>
+                    <span class="block text-[10px] tracking-[0.22em] uppercase text-champagne/75 mt-1">Event Management</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-7 text-xs font-medium uppercase tracking-[0.16em] text-goldBright">
+                <a href="#services" class="text-goldBright hover:text-goldSoft transition-colors">Services</a>
+                <a href="#gallery-slider" class="text-goldBright hover:text-goldSoft transition-colors">Showcase</a>
+                <a href="#portfolio" class="text-goldBright hover:text-goldSoft transition-colors">Packages</a>
+                <a href="#estimator" class="text-goldBright hover:text-goldSoft transition-colors">Estimator</a>
+                <a href="#contact" class="text-goldBright hover:text-goldSoft transition-colors">Contact</a>
+            </nav>
+
+            <!-- Desktop Action Buttons (Get Free Quote + WhatsApp) -->
+            <div class="hidden sm:flex items-center gap-2.5 shrink-0">
+                <a href="#contact" class="btn-sheen px-5 py-2.5 rounded-full bg-gradient-to-r from-goldBright via-gold to-goldDeep text-espressoDark text-xs font-bold uppercase tracking-wider shadow-lg hover:brightness-110 transition-all">
+                    Get Free Quote
+                </a>
+                <a href="https://wa.me/917980004682?text=Hello%20Rithvi%20Event%20Management!%20I%20would%20like%20to%20enquire%20about%20an%20upcoming%20event." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#25D366] text-espressoDark text-xs font-bold uppercase tracking-wider shadow-lg hover:brightness-110 transition-all">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42zm-8.46 18.33h-.01a9.89 9.89 0 01-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.88 9.88 0 01-1.52-5.27c0-5.46 4.45-9.91 9.92-9.91 2.65 0 5.14 1.03 7.01 2.91a9.85 9.85 0 012.9 7.01c0 5.46-4.45 9.9-9.92 9.9zm5.44-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+                    </svg>
+                    <span>WhatsApp</span>
+                </a>
+            </div>
+
+            <!-- Mobile Hamburger Button -->
+            <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" class="lg:hidden p-2.5 rounded-xl bg-espresso border border-gold/35 text-goldBright">
+                <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                </svg>
+                <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Slide-Down Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-espresso border-t border-gold/25 px-5 py-6 space-y-4">
+            <div class="flex flex-col gap-3 text-sm font-medium uppercase tracking-widest text-goldBright">
+                <a href="#services" class="mobile-link mobile-nav-link py-2 border-b border-gold/15 text-goldBright hover:text-goldSoft">Services</a>
+                <a href="#gallery-slider" class="mobile-link mobile-nav-link py-2 border-b border-gold/15 text-goldBright hover:text-goldSoft">Showcase</a>
+                <a href="#portfolio" class="mobile-link mobile-nav-link py-2 border-b border-gold/15 text-goldBright hover:text-goldSoft">Packages</a>
+                <a href="#estimator" class="mobile-link mobile-nav-link py-2 border-b border-gold/15 text-goldBright hover:text-goldSoft">Estimator</a>
+                <a href="#contact" class="mobile-link mobile-nav-link py-2 text-goldBright hover:text-goldSoft">Contact</a>
+            </div>
+            <div class="flex flex-col gap-2.5 pt-2">
+                <a href="#contact" class="mobile-link block text-center py-3.5 rounded-full bg-gradient-to-r from-goldBright via-gold to-goldDeep text-espressoDark text-xs font-bold uppercase tracking-widest">
+                    Get Free Quote
+                </a>
+                <a href="https://wa.me/917980004682?text=Hello%20Rithvi%20Event%20Management!%20I%20would%20like%20to%20enquire%20about%20an%20upcoming%20event." target="_blank" rel="noopener noreferrer" class="mobile-link flex items-center justify-center gap-2 py-3.5 rounded-full bg-[#25D366] text-espressoDark text-xs font-bold uppercase tracking-widest">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42zm-8.46 18.33h-.01a9.89 9.89 0 01-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.88 9.88 0 01-1.52-5.27c0-5.46 4.45-9.91 9.92-9.91 2.65 0 5.14 1.03 7.01 2.91a9.85 9.85 0 012.9 7.01c0 5.46-4.45 9.9-9.92 9.9zm5.44-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+                    </svg>
+                    Chat on WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===================================================================== -->
+        <!-- HERO SECTION WITH INTERACTIVE SHOWCASE SLIDER                         -->
+        <!-- ===================================================================== -->
+        <section id="hero" class="relative py-14 lg:py-24 px-4 sm:px-8 lg:px-10 overflow-hidden bg-gradient-to-b from-espressoDark via-espresso to-espressoDark">
+            <!-- Ambient Golden Glows -->
+            <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-gold/15 blur-3xl"></div>
+            <div class="pointer-events-none absolute bottom-0 right-0 w-96 h-96 rounded-full bg-cocoa/35 blur-3xl"></div>
+
+            <div class="relative max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-6 space-y-6 reveal active">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/15 border border-gold/40 text-[11px] font-semibold uppercase tracking-[0.2em] text-goldBright">
+                        <span class="w-2 h-2 rounded-full bg-goldBright animate-pulse"></span>
+                        End-to-End Event Planning · Kolkata
+                    </span>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold leading-[1.08] text-cream">
+                        Unforgettable Moments,
+                        <span class="text-gold-gradient italic">Crafted With Heart</span>
+                    </h1>
+
+                    <p class="text-sm sm:text-base text-champagne/80 leading-relaxed max-w-xl">
+                        From royal weddings and executive corporate summits to joyful birthday celebrations and dignified Shradhho arrangements—<strong class="text-goldBright font-semibold">Rithvi Event Management</strong> handles every detail with transparent pricing and warm personal care.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                        <a href="#contact" class="btn-sheen px-7 py-4 rounded-full bg-gradient-to-r from-goldBright via-gold to-goldDeep text-espressoDark text-xs font-bold uppercase tracking-widest shadow-xl hover:brightness-110 transition-all">
+                            Plan Your Event
+                        </a>
+                        <a href="#estimator" class="px-7 py-4 rounded-full bg-mahogany/80 border border-gold/45 text-goldBright text-xs font-bold uppercase tracking-widest hover:bg-gold hover:text-espressoDark transition-all">
+                            Estimate Budget
+                        </a>
+                    </div>
+
+                    <!-- Animated Trust Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-gold/20 max-w-lg">
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-serif font-bold text-goldBright"><span class="counter" data-target="100">100</span>%</p>
+                            <p class="text-[11px] uppercase tracking-wider text-champagne/70 mt-0.5">Transparent Pricing</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-serif font-bold text-goldBright"><span class="counter" data-target="4">4</span></p>
+                            <p class="text-[11px] uppercase tracking-wider text-champagne/70 mt-0.5">Core Event Verticals</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-serif font-bold text-goldBright"><span class="counter" data-target="24">24</span>/7</p>
+                            <p class="text-[11px] uppercase tracking-wider text-champagne/70 mt-0.5">Dedicated Support</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Hero Slider -->
+                <div class="lg:col-span-6 reveal active">
+                    <div id="hero-slider" class="relative rounded-[2.25rem] overflow-hidden border-2 border-gold/45 shadow-2xl aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5] bg-mahogany">
+                        <!-- Slide Images -->
+                        <div id="hero-slides-track" class="absolute inset-0"></div>
+
+                        <!-- Gradient Overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-espressoDark via-espressoDark/30 to-transparent"></div>
+
+                        <!-- Floating Badge -->
+                        <div class="animate-float absolute top-5 right-5 px-4 py-2 rounded-2xl bg-espressoDark/85 backdrop-blur-md border border-gold/50 text-right shadow-xl">
+                            <p class="text-[10px] uppercase tracking-widest text-champagne/75">Special Offer</p>
+                            <p class="text-sm font-serif font-bold text-goldBright">20% OFF Launch Booking</p>
+                        </div>
+
+                        <!-- Bottom Caption & Controls -->
+                        <div class="absolute bottom-5 left-5 right-5 space-y-4">
+                            <div class="flex items-end justify-between gap-4">
+                                <div>
+                                    <span id="hero-slide-tag" class="inline-block px-3 py-1 rounded-full bg-gold/25 border border-gold/50 text-[10px] font-semibold uppercase tracking-widest text-goldBright mb-2"></span>
+                                    <h2 id="hero-slide-title" class="text-2xl sm:text-3xl font-serif font-bold text-cream leading-tight"></h2>
+                                    <p id="hero-slide-meta" class="text-xs text-champagne/80 mt-1"></p>
+                                </div>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <button id="hero-prev" type="button" aria-label="Previous slide" class="w-10 h-10 rounded-full bg-espressoDark/80 border border-gold/45 text-goldBright hover:bg-gold hover:text-espressoDark transition-all flex items-center justify-center">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
+                                    </button>
+                                    <button id="hero-next" type="button" aria-label="Next slide" class="w-10 h-10 rounded-full bg-espressoDark/80 border border-gold/45 text-goldBright hover:bg-gold hover:text-espressoDark transition-all flex items-center justify-center">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Animated Progress Indicators -->
+                            <div id="hero-dots" class="grid grid-cols-4 gap-2 pt-1"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- INFINITE GOLDEN MARQUEE RIBBON                                        -->
+        <!-- ===================================================================== -->
+        <div class="py-4 bg-gradient-to-r from-goldDeep via-gold to-goldDeep text-espressoDark overflow-hidden border-y border-goldBright/50">
+            <div class="animate-marquee flex items-center gap-10 text-xs sm:text-sm font-bold uppercase tracking-[0.22em] whitespace-nowrap">
+                <span>Weddings &amp; Receptions</span><span>&#10022;</span>
+                <span>Corporate Conferences &amp; Launches</span><span>&#10022;</span>
+                <span>Milestone Birthday Parties</span><span>&#10022;</span>
+                <span>Dignified Shradhho Arrangements</span><span>&#10022;</span>
+                <span>Bespoke Decor &amp; Hospitality</span><span>&#10022;</span>
+                <span>Weddings &amp; Receptions</span><span>&#10022;</span>
+                <span>Corporate Conferences &amp; Launches</span><span>&#10022;</span>
+                <span>Milestone Birthday Parties</span><span>&#10022;</span>
+                <span>Dignified Shradhho Arrangements</span><span>&#10022;</span>
+                <span>Bespoke Decor &amp; Hospitality</span><span>&#10022;</span>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- EVENTS WE COVER (4 CORE SERVICES)                                     -->
+        <!-- ===================================================================== -->
+        <section id="services" class="py-20 lg:py-28 px-4 sm:px-8 lg:px-10 bg-cream text-espressoDark">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-gold/20 border border-gold/40 text-xs font-semibold uppercase tracking-[0.2em] text-cocoa mb-3">What We Orchestrate</span>
+                    <h2 class="text-3xl sm:text-5xl font-serif font-bold text-espressoDark">Every Occasion, Thoughtfully Managed</h2>
+                    <p class="text-sm sm:text-base text-cocoa/85 mt-3">Whether celebrating life’s brightest milestones or honoring cherished memories, our team brings reliability, taste, and personal care.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Service 1: Weddings -->
+                    <div class="reveal group rounded-[1.75rem] bg-white border-2 border-gold/25 p-6 hover:border-goldDeep hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-espresso to-cocoa text-goldBright flex items-center justify-center mb-5 shadow-md">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" /></svg>
+                            </div>
+                            <h3 class="text-2xl font-serif font-bold text-espressoDark mb-2">Weddings &amp; Receptions</h3>
+                            <p class="text-sm text-cocoa/80 leading-relaxed">Mandap floral styling, warm ambient lighting, guest hospitality, catering coordination, and seamless ritual scheduling.</p>
+                        </div>
+                        <a href="#contact" class="mt-6 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-goldDeep group-hover:translate-x-1 transition-transform">Book Consultation &rarr;</a>
+                    </div>
+
+                    <!-- Service 2: Corporate -->
+                    <div class="reveal reveal-delay-1 group rounded-[1.75rem] bg-white border-2 border-gold/25 p-6 hover:border-goldDeep hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-espresso to-cocoa text-goldBright flex items-center justify-center mb-5 shadow-md">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0" /></svg>
+                            </div>
+                            <h3 class="text-2xl font-serif font-bold text-espressoDark mb-2">Corporate Events</h3>
+                            <p class="text-sm text-cocoa/80 leading-relaxed">Conferences, dealer meets, product launches, and annual galas with crisp stage branding, AV production, and executive dining.</p>
+                        </div>
+                        <a href="#contact" class="mt-6 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-goldDeep group-hover:translate-x-1 transition-transform">Request Proposal &rarr;</a>
+                    </div>
+
+                    <!-- Service 3: Birthdays -->
+                    <div class="reveal reveal-delay-2 group rounded-[1.75rem] bg-white border-2 border-gold/25 p-6 hover:border-goldDeep hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-espresso to-cocoa text-goldBright flex items-center justify-center mb-5 shadow-md">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8.25v-1.5m0 1.5c-1.355 0-2.697.056-4.024.166C6.845 8.51 6 9.473 6 10.608v2.513m6-4.87c1.355 0 2.697.055 4.024.165C17.155 8.51 18 9.473 18 10.608v2.513m-3-4.87v-1.5m-6 1.5v-1.5m12 9.75l-1.5.75a3.354 3.354 0 01-3 0 3.354 3.354 0 00-3 0 3.354 3.354 0 01-3 0 3.354 3.354 0 00-3 0 3.354 3.354 0 01-1.5-.75M3 20.25h18" /></svg>
+                            </div>
+                            <h3 class="text-2xl font-serif font-bold text-espressoDark mb-2">Birthday Parties</h3>
+                            <p class="text-sm text-cocoa/80 leading-relaxed">Custom theme styling for kids’ and milestone birthdays, cake podiums, photo booths, live entertainment, and curated menus.</p>
+                        </div>
+                        <a href="#contact" class="mt-6 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-goldDeep group-hover:translate-x-1 transition-transform">Plan Celebration &rarr;</a>
+                    </div>
+
+                    <!-- Service 4: Shradhho -->
+                    <div class="reveal reveal-delay-3 group rounded-[1.75rem] bg-white border-2 border-gold/25 p-6 hover:border-goldDeep hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-espresso to-cocoa text-goldBright flex items-center justify-center mb-5 shadow-md">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" /></svg>
+                            </div>
+                            <h3 class="text-2xl font-serif font-bold text-espressoDark mb-2">Shradhho Ceremonies</h3>
+                            <p class="text-sm text-cocoa/80 leading-relaxed">Respectful, quiet, and complete arrangements—serene floral tributes, comfortable pandal seating, ritual support, and pure sattvik dining.</p>
+                        </div>
+                        <a href="#contact" class="mt-6 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-goldDeep group-hover:translate-x-1 transition-transform">Speak With Us &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- HORIZONTAL VISUAL ATMOSPHERE SHOWCASE SLIDER                          -->
+        <!-- ===================================================================== -->
+        <section id="gallery-slider" class="py-20 lg:py-28 px-4 sm:px-8 lg:px-10 bg-espresso text-cream overflow-hidden">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 reveal">
+                    <div>
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-gold/20 border border-gold/40 text-xs font-semibold uppercase tracking-[0.2em] text-goldBright mb-3">Visual Showcase</span>
+                        <h2 class="text-3xl sm:text-5xl font-serif font-bold text-cream">Inside the Atmosphere</h2>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button id="gallery-prev" type="button" aria-label="Scroll showcase left" class="w-12 h-12 rounded-full bg-mahogany border border-gold/40 text-goldBright hover:bg-gold hover:text-espressoDark transition-all flex items-center justify-center shadow-lg">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
+                        </button>
+                        <button id="gallery-next" type="button" aria-label="Scroll showcase right" class="w-12 h-12 rounded-full bg-mahogany border border-gold/40 text-goldBright hover:bg-gold hover:text-espressoDark transition-all flex items-center justify-center shadow-lg">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Swipeable Track -->
+                <div id="gallery-track" class="flex gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-4"></div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- FILTERABLE EVENT PACKAGES & CONCEPTS + DETAIL MODAL                   -->
+        <!-- ===================================================================== -->
+        <section id="portfolio" class="py-20 lg:py-28 px-4 sm:px-8 lg:px-10 bg-champagne/95 text-espressoDark">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+                    <div>
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-gold/20 border border-gold/40 text-xs font-semibold uppercase tracking-[0.2em] text-cocoa mb-3">Curated Event Packages</span>
+                        <h2 class="text-3xl sm:text-5xl font-serif font-bold text-espressoDark">
+                            Signature Event Setups
+                        </h2>
+                    </div>
+
+                    <!-- Interactive Category Filter Pills -->
+                    <div id="portfolio-filters" class="flex flex-wrap gap-2.5" role="tablist" aria-label="Filter event concepts">
+                        <button type="button" data-filter="all" class="filter-btn px-5 py-2.5 text-xs font-semibold uppercase tracking-wider rounded-full bg-gradient-to-r from-espresso to-cocoa text-goldBright shadow-md transition-all">All Events</button>
+                        <button type="button" data-filter="wedding" class="filter-btn px-5 py-2.5 text-xs font-semibold uppercase tracking-wider rounded-full bg-cream text-cocoa border border-gold/40 hover:border-espresso transition-all">Weddings</button>
+                        <button type="button" data-filter="corporate" class="filter-btn px-5 py-2.5 text-xs font-semibold uppercase tracking-wider rounded-full bg-cream text-cocoa border border-gold/40 hover:border-espresso transition-all">Corporate</button>
+                        <button type="button" data-filter="birthday" class="filter-btn px-5 py-2.5 text-xs font-semibold uppercase tracking-wider rounded-full bg-cream text-cocoa border border-gold/40 hover:border-espresso transition-all">Birthdays</button>
+                        <button type="button" data-filter="shradhho" class="filter-btn px-5 py-2.5 text-xs font-semibold uppercase tracking-wider rounded-full bg-cream text-cocoa border border-gold/40 hover:border-espresso transition-all">Shradhho</button>
+                    </div>
+                </div>
+
+                <!-- Dynamic Portfolio Grid -->
+                <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- HOW WE WORK (4-STEP JOURNEY)                                          -->
+        <!-- ===================================================================== -->
+        <section id="process" class="py-20 lg:py-28 px-4 sm:px-8 lg:px-10 bg-espressoDark text-cream">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-gold/20 border border-gold/40 text-xs font-semibold uppercase tracking-[0.2em] text-goldBright mb-3">Our Seamless Process</span>
+                    <h2 class="text-3xl sm:text-5xl font-serif font-bold text-cream">From First Call to Final Applause</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="reveal rounded-[1.75rem] bg-espresso border border-gold/30 p-7 hover:border-goldBright transition-all">
+                        <span class="text-4xl font-serif font-bold text-gold/50">01</span>
+                        <h3 class="text-xl font-serif font-bold text-goldBright mt-3 mb-2">Discovery Call</h3>
+                        <p class="text-sm text-champagne/75 leading-relaxed">Share your date, guest count, traditions, and budget—we listen carefully before proposing a single idea.</p>
+                    </div>
+                    <div class="reveal reveal-delay-1 rounded-[1.75rem] bg-espresso border border-gold/30 p-7 hover:border-goldBright transition-all">
+                        <span class="text-4xl font-serif font-bold text-gold/50">02</span>
+                        <h3 class="text-xl font-serif font-bold text-goldBright mt-3 mb-2">Clear Blueprint</h3>
+                        <p class="text-sm text-champagne/75 leading-relaxed">Receive a curated decor concept, itemized transparent estimate, and a minute-by-minute schedule.</p>
+                    </div>
+                    <div class="reveal reveal-delay-2 rounded-[1.75rem] bg-espresso border border-gold/30 p-7 hover:border-goldBright transition-all">
+                        <span class="text-4xl font-serif font-bold text-gold/50">03</span>
+                        <h3 class="text-xl font-serif font-bold text-goldBright mt-3 mb-2">Vendor &amp; Setup</h3>
+                        <p class="text-sm text-champagne/75 leading-relaxed">We coordinate florists, lighting, AV, and caterers under one roof so you never juggle multiple phone calls.</p>
+                    </div>
+                    <div class="reveal reveal-delay-3 rounded-[1.75rem] bg-espresso border border-gold/30 p-7 hover:border-goldBright transition-all">
+                        <span class="text-4xl font-serif font-bold text-gold/50">04</span>
+                        <h3 class="text-xl font-serif font-bold text-goldBright mt-3 mb-2">Flawless Hosting</h3>
+                        <p class="text-sm text-champagne/75 leading-relaxed">Our on-site coordinators manage every cue from guest welcome to wrap-up while you stay present with loved ones.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- INTERACTIVE EVENT BUDGET & SCOPE PLANNER (INR)                        -->
+        <!-- ===================================================================== -->
+        <section id="estimator" class="py-20 lg:py-28 px-4 sm:px-8 lg:px-10 bg-gradient-to-br from-mahogany via-espresso to-espressoDark text-cream border-y border-gold/25">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-gold/20 border border-gold/40 text-xs font-semibold uppercase tracking-[0.2em] text-goldBright mb-3">Instant Scope Planner</span>
+                    <h2 class="text-3xl sm:text-5xl font-serif font-bold text-cream">Estimate Your Event Investment</h2>
+                    <p class="text-sm sm:text-base text-champagne/75 mt-3">Adjust your event category, guest count, and styling tier to get an indicative budget range in INR.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch reveal">
+                    <!-- Left Controls -->
+                    <div class="lg:col-span-7 rounded-[2rem] bg-espresso/90 border border-gold/30 p-6 sm:p-8 space-y-7 shadow-2xl">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-widest text-goldBright mb-3">1. Select Event Category</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <button type="button" data-type="wedding" class="scope-type-btn py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-goldBright to-gold text-espressoDark shadow-lg transition-all text-center">Wedding</button>
+                                <button type="button" data-type="corporate" class="scope-type-btn py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-medium bg-espressoDark/70 text-champagne border border-gold/25 hover:border-goldBright transition-all text-center">Corporate</button>
+                                <button type="button" data-type="birthday" class="scope-type-btn py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-medium bg-espressoDark/70 text-champagne border border-gold/25 hover:border-goldBright transition-all text-center">Birthday</button>
+                                <button type="button" data-type="shradhho" class="scope-type-btn py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-medium bg-espressoDark/70 text-champagne border border-gold/25 hover:border-goldBright transition-all text-center">Shradhho</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                                <label for="guest-input" class="text-xs font-semibold uppercase tracking-widest text-goldBright">2. Expected Guest Count</label>
+                                <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-mahogany border border-gold/40 focus-within:border-goldBright transition-colors">
+                                    <input id="guest-input" type="number" min="10" max="5000" step="10" value="200" aria-label="Enter number of guests" class="w-20 bg-transparent text-sm font-bold text-cream text-right focus:outline-none">
+                                    <span class="text-xs font-medium text-champagne/80 pr-1">Guests</span>
+                                </div>
+                            </div>
+                            <input id="guest-slider" type="range" min="30" max="800" step="10" value="200" aria-label="Slide to select guest count" class="w-full accent-gold cursor-pointer">
+                            <div class="flex justify-between text-[11px] text-champagne/60 mt-1.5">
+                                <span>30 Guests</span>
+                                <span>400 Guests</span>
+                                <span>800+ (Type exact above)</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-widest text-goldBright mb-3">3. Production &amp; Styling Depth</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <button type="button" data-tier="curated" class="scope-tier-btn py-3.5 px-4 rounded-2xl text-sm font-semibold bg-gradient-to-r from-goldBright to-gold text-espressoDark shadow-lg transition-all">Essential Elegance</button>
+                                <button type="button" data-tier="bespoke" class="scope-tier-btn py-3.5 px-4 rounded-2xl text-sm font-medium bg-espressoDark/70 text-champagne border border-gold/25 hover:border-goldBright transition-all">Grand Signature</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Live Summary Card -->
+                    <div class="lg:col-span-5 rounded-[2rem] bg-gradient-to-b from-cocoa/60 to-espressoDark border-2 border-gold/45 p-6 sm:p-8 flex flex-col justify-between shadow-2xl">
+                        <div class="space-y-5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs uppercase tracking-widest text-champagne/75">Indicative Estimate</span>
+                                <span id="est-tier-badge" class="px-3 py-1 rounded-full bg-gold/20 border border-gold/45 text-[11px] font-semibold text-goldBright">Essential Elegance</span>
+                            </div>
+                            <p id="est-budget" class="text-3xl sm:text-4xl font-serif font-bold text-goldBright leading-tight">₹3,60,000 – ₹4,70,000</p>
+                            <p class="text-xs text-champagne/70 leading-relaxed">Includes venue styling, lighting, core coordination, and vendor management. Final quote is tailored to your exact venue &amp; menu.</p>
+
+                            <div class="grid grid-cols-2 gap-3 pt-4 border-t border-gold/25">
+                                <div class="p-3.5 rounded-2xl bg-espressoDark/70 border border-gold/20">
+                                    <p class="text-[11px] uppercase tracking-wider text-champagne/65">Recommended Lead</p>
+                                    <p id="est-leadtime" class="text-sm font-bold text-cream mt-1">1 – 3 Months</p>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-espressoDark/70 border border-gold/20">
+                                    <p class="text-[11px] uppercase tracking-wider text-champagne/65">On-Site Crew</p>
+                                    <p id="est-team" class="text-sm font-bold text-cream mt-1">6 Coordinators</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button id="apply-estimate-btn" type="button" class="btn-sheen mt-7 w-full py-4 px-6 rounded-full bg-gradient-to-r from-goldBright via-gold to-goldDeep text-espressoDark text-xs font-bold uppercase tracking-widest shadow-xl hover:brightness-110 transition-all">
+                            Attach Estimate to Inquiry
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- INTERACTIVE TESTIMONIALS SLIDER                                       -->
+        <!-- ===================================================================== -->
+        <section id="testimonials" class="py-20 lg:py-28 px-4 sm:px-8 lg:px-10 bg-cream text-espressoDark">
+            <div class="max-w-4xl mx-auto text-center reveal">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-gold/20 border border-gold/40 text-xs font-semibold uppercase tracking-[0.2em] text-cocoa mb-3">Client Words</span>
+                <h2 class="text-3xl sm:text-5xl font-serif font-bold text-espressoDark mb-10">Trusted by Families &amp; Brands</h2>
+
+                <div class="relative rounded-[2.25rem] bg-espresso text-cream border-2 border-gold/40 p-8 sm:p-12 shadow-2xl">
+                    <div id="testimonial-content" class="transition-opacity duration-300 space-y-6">
+                        <p id="testi-quote" class="text-xl sm:text-2xl font-serif italic text-cream leading-relaxed"></p>
+                        <div>
+                            <p id="testi-author" class="text-base font-bold text-goldBright"></p>
+                            <p id="testi-role" class="text-xs uppercase tracking-widest text-champagne/70 mt-1"></p>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-gold/20 flex items-center justify-between">
+                        <button id="testi-prev" type="button" aria-label="Previous review" class="w-10 h-10 rounded-full bg-mahogany border border-gold/40 text-goldBright hover:bg-gold hover:text-espressoDark transition-all flex items-center justify-center">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
+                        </button>
+                        <div id="testi-dots" class="flex items-center gap-2"></div>
+                        <button id="testi-next" type="button" aria-label="Next review" class="w-10 h-10 rounded-full bg-mahogany border border-gold/40 text-goldBright hover:bg-gold hover:text-espressoDark transition-all flex items-center justify-center">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- CONTACT & FREE CONSULTATION FORM                                      -->
+        <!-- ===================================================================== -->
+        <section id="contact" class="py-20 lg:py-28 px-4 sm:px-8 lg:px-10 bg-espressoDark text-cream">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <!-- Left Contact Info -->
+                <div class="lg:col-span-5 space-y-6 reveal">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-gold/20 border border-gold/40 text-xs font-semibold uppercase tracking-[0.2em] text-goldBright">Start Your Plan</span>
+                    <h2 class="text-3xl sm:text-5xl font-serif font-bold text-cream leading-tight">Let’s Bring Your Event to Life</h2>
+                    <p class="text-sm sm:text-base text-champagne/80 leading-relaxed">
+                        Tell us about your upcoming wedding, corporate meet, birthday, or Shradhho ceremony. Our coordinator will respond within a few hours with tailored options and clear pricing.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <div class="p-5 rounded-2xl bg-espresso border border-gold/30 flex items-center justify-between gap-4">
+                            <div>
+                                <p class="text-[11px] uppercase tracking-widest text-champagne/65">Direct Email</p>
+                                <p class="text-base font-semibold text-goldBright mt-0.5">hello@rithvievents.com</p>
+                            </div>
+                            <button id="copy-email-btn" type="button" class="px-4 py-2 rounded-full bg-mahogany border border-gold/40 text-xs font-semibold text-goldBright hover:bg-gold hover:text-espressoDark transition-all">Copy</button>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-espresso border border-[#25D366]/40 flex items-center justify-between gap-4">
+                            <div>
+                                <p class="text-[11px] uppercase tracking-widest text-champagne/65">Instant WhatsApp Support</p>
+                                <p class="text-base font-semibold text-[#4ADE80] mt-0.5">+91 79800 04682</p>
+                            </div>
+                            <a href="https://wa.me/917980004682?text=Hello%20Rithvi%20Event%20Management!%20I%20would%20like%20to%20discuss%20an%20upcoming%20event." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#25D366] text-espressoDark text-xs font-bold uppercase tracking-wider hover:brightness-110 transition-all shrink-0 shadow-md">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42zm-8.46 18.33h-.01a9.89 9.89 0 01-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.88 9.88 0 01-1.52-5.27c0-5.46 4.45-9.91 9.92-9.91 2.65 0 5.14 1.03 7.01 2.91a9.85 9.85 0 012.9 7.01c0 5.46-4.45 9.9-9.92 9.9zm5.44-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+                                </svg>
+                                Chat Now
+                            </a>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-espresso border border-gold/30">
+                            <p class="text-[11px] uppercase tracking-widest text-champagne/65">Service Area</p>
+                            <p class="text-base font-semibold text-cream mt-0.5">Kolkata &amp; Surrounding Regions</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Inquiry Form -->
+                <div class="lg:col-span-7 reveal reveal-delay-1">
+                    <form id="inquiry-form" class="rounded-[2rem] bg-espresso border-2 border-gold/35 p-6 sm:p-9 space-y-5 shadow-2xl">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="client-name" class="block text-xs font-semibold uppercase tracking-wider text-goldBright mb-2">Your Name *</label>
+                                <input id="client-name" type="text" required placeholder="e.g., Anirban Roy" class="w-full px-4 py-3.5 rounded-xl bg-espressoDark border border-gold/30 text-sm text-cream placeholder-champagne/40 focus:outline-none focus:border-goldBright">
+                            </div>
+                            <div>
+                                <label for="client-phone" class="block text-xs font-semibold uppercase tracking-wider text-goldBright mb-2">Phone / WhatsApp *</label>
+                                <input id="client-phone" type="tel" required placeholder="+91 98XXX XXXXX" class="w-full px-4 py-3.5 rounded-xl bg-espressoDark border border-gold/30 text-sm text-cream placeholder-champagne/40 focus:outline-none focus:border-goldBright">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="event-type" class="block text-xs font-semibold uppercase tracking-wider text-goldBright mb-2">Event Category *</label>
+                                <select id="event-type" class="w-full px-4 py-3.5 rounded-xl bg-espressoDark border border-gold/30 text-sm text-cream focus:outline-none focus:border-goldBright">
+                                    <option value="Wedding">Wedding</option>
+                                    <option value="Corporate Event">Corporate Event</option>
+                                    <option value="Birthday Party">Birthday Party</option>
+                                    <option value="Shradhho Ceremony">Shradhho Ceremony</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="event-date" class="block text-xs font-semibold uppercase tracking-wider text-goldBright mb-2">Preferred Date</label>
+                                <input id="event-date" type="date" class="w-full px-4 py-3.5 rounded-xl bg-espressoDark border border-gold/30 text-sm text-cream focus:outline-none focus:border-goldBright">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="event-notes" class="block text-xs font-semibold uppercase tracking-wider text-goldBright mb-2">Event Details &amp; Requirements</label>
+                            <textarea id="event-notes" rows="4" placeholder="Share venue preferences, guest count, or any special requests..." class="w-full px-4 py-3.5 rounded-xl bg-espressoDark border border-gold/30 text-sm text-cream placeholder-champagne/40 focus:outline-none focus:border-goldBright"></textarea>
+                        </div>
+
+                        <button id="inquiry-submit-btn" type="submit" class="btn-sheen w-full py-4 px-6 rounded-full bg-gradient-to-r from-goldBright via-gold to-goldDeep text-espressoDark text-xs font-bold uppercase tracking-widest shadow-xl hover:brightness-110 transition-all disabled:opacity-60 disabled:cursor-not-allowed">
+                            Request Free Consultation
+                        </button>
+
+                        <button id="whatsapp-form-btn" type="button" class="w-full py-3.5 px-6 rounded-full bg-[#25D366]/15 border border-[#25D366]/50 text-[#4ADE80] text-xs font-bold uppercase tracking-widest hover:bg-[#25D366] hover:text-espressoDark transition-all flex items-center justify-center gap-2.5">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42zm-8.46 18.33h-.01a9.89 9.89 0 01-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.88 9.88 0 01-1.52-5.27c0-5.46 4.45-9.91 9.92-9.91 2.65 0 5.14 1.03 7.01 2.91a9.85 9.85 0 012.9 7.01c0 5.46-4.45 9.9-9.92 9.9zm5.44-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+                            </svg>
+                            Send Inquiry via WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- FOOTER                                                                -->
+    <!-- ===================================================================== -->
+    <footer class="bg-espresso border-t border-gold/25 pt-14 pb-10 px-4 sm:px-8 lg:px-10 text-champagne/80">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-gold/15">
+            <div class="md:col-span-5 space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="relative w-12 h-12 rounded-full p-0.5 bg-gradient-to-br from-goldBright via-gold to-goldDeep shadow-lg overflow-hidden shrink-0">
+                        <img src="IMG-20261128-WA0009.jpg"
+                             alt="Rithvi Event Management Logo"
+                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                             class="w-full h-full rounded-full object-cover bg-[#3A0505]">
+                        <svg viewBox="0 0 100 100" class="hidden w-full h-full rounded-full" aria-hidden="true">
+                            <defs>
+                                <radialGradient id="rithviMaroonFoot" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#6B0A0A"/>
+                                    <stop offset="100%" stop-color="#2A0303"/>
+                                </radialGradient>
+                                <linearGradient id="rithviGoldFoot" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#FFF0BA"/>
+                                    <stop offset="50%" stop-color="#D49E35"/>
+                                    <stop offset="100%" stop-color="#F2CE74"/>
+                                </linearGradient>
+                            </defs>
+                            <circle cx="50" cy="50" r="49" fill="url(#rithviMaroonFoot)" stroke="url(#rithviGoldFoot)" stroke-width="2.5"/>
+                            <circle cx="50" cy="50" r="42" fill="none" stroke="url(#rithviGoldFoot)" stroke-width="0.9" stroke-dasharray="2 2"/>
+                            <text x="50" y="57" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="30" fill="url(#rithviGoldFoot)">Rithvi</text>
+                            <text x="50" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="6.5" letter-spacing="1.2" fill="#F2CE74">EVENTS</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block text-base font-semibold tracking-[0.2em] uppercase text-goldBright leading-none">Rithvi</span>
+                        <span class="block text-[10px] tracking-[0.22em] uppercase text-champagne/70 mt-1">Event Management</span>
+                    </div>
+                </div>
+                <p class="text-sm leading-relaxed max-w-sm">Thoughtful planning and flawless execution for Weddings, Corporate Events, Birthday Parties, and Shradhho Ceremonies.</p>
+            </div>
+
+            <div class="md:col-span-3 space-y-2.5 text-sm">
+                <p class="text-xs font-bold uppercase tracking-widest text-goldBright mb-3">Quick Links</p>
+                <a href="#services" class="block text-goldBright hover:text-goldSoft transition-colors">Events We Cover</a>
+                <a href="#portfolio" class="block text-goldBright hover:text-goldSoft transition-colors">Curated Packages</a>
+                <a href="#estimator" class="block text-goldBright hover:text-goldSoft transition-colors">Budget Estimator</a>
+                <a href="#contact" class="block text-goldBright hover:text-goldSoft transition-colors">Contact Us</a>
+            </div>
+
+            <div class="md:col-span-4 space-y-3">
+                <p class="text-xs font-bold uppercase tracking-widest text-goldBright">Seasonal Ideas &amp; Offers</p>
+                <form id="newsletter-form" class="flex gap-2">
+                    <input type="email" required placeholder="Your email address" class="flex-1 min-w-0 px-4 py-2.5 rounded-full bg-espressoDark border border-gold/30 text-xs text-cream placeholder-champagne/40 focus:outline-none focus:border-goldBright">
+                    <button type="submit" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-goldBright to-gold text-espressoDark text-xs font-bold uppercase tracking-wider hover:brightness-110 transition-all shrink-0">Join</button>
+                </form>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-champagne/60">
+            <p>&copy; 2026 Rithvi Event Management. All rights reserved.</p>
+            <p>Crafted with care &amp; precision.</p>
+        </div>
+    </footer>
+
+        <!-- ===================================================================== -->
+    <!-- EVENT PACKAGE & CONCEPT DETAIL MODAL                                  -->
+    <!-- ===================================================================== -->
+    <div id="case-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-espressoDark/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="bg-espresso text-cream rounded-[2rem] max-w-2xl w-full overflow-hidden border-2 border-gold/45 shadow-2xl max-h-[90vh] flex flex-col">
+            <div class="relative aspect-[16/9] bg-mahogany shrink-0">
+                <img id="modal-image" src="" alt="" class="w-full h-full object-cover">
+                <button id="close-modal-btn" type="button" aria-label="Close modal" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-espressoDark/90 text-goldBright border border-gold/40 flex items-center justify-center hover:bg-gold hover:text-espressoDark transition-all shadow-lg">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span id="modal-category" class="px-3 py-1 rounded-full bg-gold/20 border border-gold/40 text-[11px] font-semibold uppercase tracking-widest text-goldBright"></span>
+                    <span id="modal-meta" class="text-xs text-champagne/75"></span>
+                </div>
+                <h3 id="modal-title" class="text-2xl sm:text-3xl font-serif font-bold text-cream"></h3>
+                <p id="modal-desc" class="text-sm text-champagne/80 leading-relaxed"></p>
+                <div id="modal-highlights" class="grid grid-cols-3 gap-3 pt-4 border-t border-gold/25 text-center"></div>
+                <div class="pt-3">
+                    <button id="modal-enquire-btn" type="button" class="btn-sheen w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-goldBright via-gold to-goldDeep text-espressoDark text-xs font-bold uppercase tracking-widest shadow-lg hover:brightness-110 transition-all">
+                        Enquire About This Setup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- INTERACTIVE APPLICATION, SLIDERS & ANIMATIONS LOGIC                   -->
+    <!-- ===================================================================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            // Prevent duplicate initialization inside Elementor's live editor
+            const appRoot = document.getElementById('rithvi-app');
+            if (!appRoot || appRoot.dataset.rithviInit === 'true') return;
+            appRoot.dataset.rithviInit = 'true';
+
+            /* -----------------------------------------------------------------
+               0. TOP SCROLL PROGRESS BAR
+            ----------------------------------------------------------------- */
+            const scrollProgress = document.getElementById('scroll-progress');
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+                scrollProgress.style.width = `${pct}%`;
+            }, { passive: true });
+
+            /* -----------------------------------------------------------------
+               1. DATA COLLECTIONS (Hero Slider, Gallery Slider, Concepts, Reviews)
+            ----------------------------------------------------------------- */
+            const heroSlides = [
+                {
+                    tag: 'Weddings & Receptions',
+                    title: 'Timeless Wedding Celebrations',
+                    meta: 'Mandap Styling · Floral Grandeur · Complete Hospitality',
+                    image: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=85',
+                    fallback: 'https://placehold.co/1200x1000/3D2116/F2CE74?text=Grand+Weddings'
+                },
+                {
+                    tag: 'Corporate Events',
+                    title: 'Impactful Business Gatherings',
+                    meta: 'Conferences · Product Launches · Stage & AV Direction',
+                    image: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1400&q=85',
+                    fallback: 'https://placehold.co/1200x1000/3D2116/F2CE74?text=Corporate+Events'
+                },
+                {
+                    tag: 'Birthday Parties',
+                    title: 'Joyful Milestone Birthdays',
+                    meta: 'Custom Themes · Lighting · Music & Curated Dining',
+                    image: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1400&q=85',
+                    fallback: 'https://placehold.co/1200x1000/3D2116/F2CE74?text=Birthday+Celebrations'
+                },
+                {
+                    tag: 'Shradhho Ceremonies',
+                    title: 'Serene & Dignified Arrangements',
+                    meta: 'Respectful Decor · Ritual Logistics · Sattvik Catering',
+                    image: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1400&q=85',
+                    fallback: 'https://placehold.co/1200x1000/3D2116/F2CE74?text=Shradhho+Arrangements'
+                }
+            ];
+
+            const galleryMoments = [
+                {
+                    title: 'Royal Wedding Reception',
+                    subtitle: 'Warm Golden Lighting & Floral Arches',
+                    image: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1000&q=80',
+                    fallback: 'https://placehold.co/800x1000/3D2116/F2CE74?text=Wedding+Reception'
+                },
+                {
+                    title: 'Corporate Keynote Stage',
+                    subtitle: 'Branded Backdrops & Seamless AV',
+                    image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1000&q=80',
+                    fallback: 'https://placehold.co/800x1000/3D2116/F2CE74?text=Corporate+Stage'
+                },
+                {
+                    title: 'Golden Birthday Soirée',
+                    subtitle: 'Bespoke Themes & Festive Tablescapes',
+                    image: 'https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1000&q=80',
+                    fallback: 'https://placehold.co/800x1000/3D2116/F2CE74?text=Birthday+Soiree'
+                },
+                {
+                    title: 'Peaceful Shradhho Setup',
+                    subtitle: 'White Floral Tributes & Orderly Seating',
+                    image: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=80',
+                    fallback: 'https://placehold.co/800x1000/3D2116/F2CE74?text=Shradhho+Setup'
+                },
+                {
+                    title: 'Evening Banquet Dining',
+                    subtitle: 'Curated Menus & Gracious Hospitality',
+                    image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1000&q=80',
+                    fallback: 'https://placehold.co/800x1000/3D2116/F2CE74?text=Banquet+Dining'
+                }
+            ];
+
+            const projects = [
+                {
+                    id: 1,
+                    title: 'Traditional Heritage Wedding',
+                    category: 'wedding',
+                    categoryLabel: 'Wedding',
+                    location: 'Banquet & Lawn',
+                    guests: '300 – 500 Guests',
+                    year: 'Full Service',
+                    image: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80',
+                    fallback: 'https://placehold.co/1200x900/3D2116/F2CE74?text=Heritage+Wedding',
+                    description: 'Complete end-to-end wedding orchestration featuring marigold & jasmine mandap styling, warm chandelier lighting, guest welcome counters, live shehnai, and curated multi-cuisine banquet dining.',
+                    metrics: [
+                        { label: 'Coverage', value: 'A–Z Planning' },
+                        { label: 'Decor Style', value: 'Royal Floral' },
+                        { label: 'Hospitality', value: 'Dedicated Crew' }
+                    ]
+                },
+                {
+                    id: 2,
+                    title: 'Executive Leadership Summit',
+                    category: 'corporate',
+                    categoryLabel: 'Corporate Event',
+                    location: 'Convention Hall',
+                    guests: '150 – 400 Guests',
+                    year: 'Turnkey Setup',
+                    image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80',
+                    fallback: 'https://placehold.co/1200x900/3D2116/F2CE74?text=Leadership+Summit',
+                    description: 'A polished corporate conference with custom LED stage backdrops, seamless audio-visual direction, delegate registration desks, branded giveaways, and high-tea networking lounges.',
+                    metrics: [
+                        { label: 'Production', value: 'Full AV & Stage' },
+                        { label: 'Check-In', value: 'Express Desk' },
+                        { label: 'Dining', value: 'Executive Buffet' }
+                    ]
+                },
+                {
+                    id: 3,
+                    title: 'Golden Milestone Birthday',
+                    category: 'birthday',
+                    categoryLabel: 'Birthday Party',
+                    location: 'Indoor / Terrace',
+                    guests: '60 – 200 Guests',
+                    year: 'Custom Theme',
+                    image: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80',
+                    fallback: 'https://placehold.co/1200x900/3D2116/F2CE74?text=Milestone+Birthday',
+                    description: 'An atmospheric birthday celebration styled with warm golden balloon & floral installations, custom cake podiums, interactive photo booths, live acoustic music, and curated family-friendly menus.',
+                    metrics: [
+                        { label: 'Theme', value: '100% Custom' },
+                        { label: 'Activities', value: 'Games & Music' },
+                        { label: 'Photography', value: 'Candid & Video' }
+                    ]
+                },
+                {
+                    id: 4,
+                    title: 'Peaceful Shradhho & Tribute',
+                    category: 'shradhho',
+                    categoryLabel: 'Shradhho Ceremony',
+                    location: 'Home / Community Hall',
+                    guests: '100 – 400 Guests',
+                    year: 'Respectful Care',
+                    image: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80',
+                    fallback: 'https://placehold.co/1200x900/3D2116/F2CE74?text=Shradhho+Ceremony',
+                    description: 'Handled with quiet empathy and complete professionalism—including serene white-and-gold portrait floral framing, shaded pandal seating, ritual essentials coordination, and hygienic traditional sattvik dining.',
+                    metrics: [
+                        { label: 'Ambiance', value: 'Calm & Serene' },
+                        { label: 'Catering', value: 'Pure Traditional' },
+                        { label: 'Support', value: 'End-to-End' }
+                    ]
+                },
+                {
+                    id: 5,
+                    title: 'Brand Launch & Gala Dinner',
+                    category: 'corporate',
+                    categoryLabel: 'Corporate Event',
+                    location: 'Hotel Ballroom',
+                    guests: '120 – 300 Guests',
+                    year: 'Brand Showcase',
+                    image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80',
+                    fallback: 'https://placehold.co/1200x900/3D2116/F2CE74?text=Brand+Launch+Gala',
+                    description: 'Designed to leave a lasting impression on clients and media with dramatic reveal lighting, bespoke product display zones, red-carpet photography, and refined hospitality.',
+                    metrics: [
+                        { label: 'Styling', value: 'Brand-Matched' },
+                        { label: 'Hospitality', value: 'VIP Lounge' },
+                        { label: 'Schedule', value: 'Zero-Delay Cue' }
+                    ]
+                },
+                {
+                    id: 6,
+                    title: 'Intimate Sangeet & Reception',
+                    category: 'wedding',
+                    categoryLabel: 'Wedding',
+                    location: 'Heritage Courtyard',
+                    guests: '150 – 350 Guests',
+                    year: 'Bespoke Decor',
+                    image: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=80',
+                    fallback: 'https://placehold.co/1200x900/3D2116/F2CE74?text=Sangeet+Reception',
+                    description: 'A warm candlelit evening pairing lush warm-toned drapery, dance-floor lighting, live percussionists, and seamless family hospitality from welcome drinks to farewell.',
+                    metrics: [
+                        { label: 'Lighting', value: 'Warm Fairy & Uplight' },
+                        { label: 'Sound', value: 'Live Band & DJ' },
+                        { label: 'Coordination', value: 'Full Family Care' }
+                    ]
+                }
+            ];
+
+            const testimonials = [
+                {
+                    quote: 'Rithvi Event Management handled my sister’s wedding reception with such warmth and precision. Every floral detail, lighting cue, and dinner service ran like clockwork while our family simply enjoyed the evening.',
+                    author: 'Soumya & Rituparna Sen',
+                    role: 'Wedding Reception · Kolkata'
+                },
+                {
+                    quote: 'When our family needed to organize my grandfather’s Shradhho ceremony on short notice, the Rithvi team stepped in quietly and took care of everything—seating, floral tribute, and traditional catering—with utmost dignity.',
+                    author: 'Debashis Mukherjee',
+                    role: 'Family Shradhho Arrangement · Behala'
+                },
+                {
+                    quote: 'Our annual corporate dealer meet looked crisp, modern, and completely on-brand. Their transparent budgeting and attentive on-site coordinators made working with Rithvi effortless.',
+                    author: 'Arjun Malhotra',
+                    role: 'Regional Director · Apex Solutions'
+                },
+                {
+                    quote: 'From the golden theme decor to the live music and dessert table, they made my daughter’s birthday truly magical. Every guest asked who planned the party!',
+                    author: 'Priyanka Banerjee',
+                    role: 'Birthday Celebration · Salt Lake'
+                }
+            ];
+
+            /* -----------------------------------------------------------------
+               2. TOAST HELPER (Replaces alert())
+            ----------------------------------------------------------------- */
+            function showToast(message) {
+                const container = document.getElementById('toast-container');
+                const toast = document.createElement('div');
+                toast.className = 'pointer-events-auto flex items-center justify-between gap-3 px-5 py-3.5 rounded-2xl bg-espresso text-goldBright text-sm font-medium shadow-2xl border border-gold/50 transition-all duration-300 opacity-0 translate-y-2';
+                toast.innerHTML = `
+                    <span>${message}</span>
+                    <button type="button" aria-label="Dismiss" class="text-goldBright/70 hover:text-goldBright ml-2 text-lg leading-none">&times;</button>
+                `;
+                container.appendChild(toast);
+
+                requestAnimationFrame(() => toast.classList.remove('opacity-0', 'translate-y-2'));
+
+                const dismiss = () => {
+                    toast.classList.add('opacity-0', 'translate-y-2');
+                    setTimeout(() => toast.remove(), 300);
+                };
+                toast.querySelector('button').addEventListener('click', dismiss);
+                setTimeout(dismiss, 4200);
+            }
+
+            /* -----------------------------------------------------------------
+               3. MOBILE MENU TOGGLE
+            ----------------------------------------------------------------- */
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+
+            function toggleMenu(forceClose = false) {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                const openNow = forceClose ? false : isHidden;
+                mobileMenu.classList.toggle('hidden', !openNow);
+                iconOpen.classList.toggle('hidden', openNow);
+                iconClose.classList.toggle('hidden', !openNow);
+            }
+
+            mobileBtn.addEventListener('click', () => toggleMenu());
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => toggleMenu(true));
+            });
+
+            /* -----------------------------------------------------------------
+               4. HERO INTERACTIVE SLIDER (Auto-Play + Arrows + Touch Swipe)
+            ----------------------------------------------------------------- */
+            const heroTrack = document.getElementById('hero-slides-track');
+            const heroDotsContainer = document.getElementById('hero-dots');
+            const heroTag = document.getElementById('hero-slide-tag');
+            const heroTitle = document.getElementById('hero-slide-title');
+            const heroMeta = document.getElementById('hero-slide-meta');
+            let heroIndex = 0;
+            let heroTimer = null;
+
+            function buildHeroSlider() {
+                heroTrack.innerHTML = heroSlides.map((slide, idx) => `
+                    <img src="${slide.image}"
+                         onerror="this.onerror=null;this.src='${slide.fallback}';"
+                         alt="${slide.title}"
+                         class="hero-slide-img absolute inset-0 w-full h-full object-cover transition-all duration-1000 ${idx === 0 ? 'opacity-100 scale-100' : 'opacity-0 scale-105'}">
+                `).join('');
+                updateHeroSlide(0);
+            }
+
+            function updateHeroSlide(index) {
+                heroIndex = (index + heroSlides.length) % heroSlides.length;
+                const imgs = heroTrack.querySelectorAll('.hero-slide-img');
+                imgs.forEach((img, idx) => {
+                    if (idx === heroIndex) {
+                        img.classList.remove('opacity-0', 'scale-105');
+                        img.classList.add('opacity-100', 'scale-100');
+                    } else {
+                        img.classList.remove('opacity-100', 'scale-100');
+                        img.classList.add('opacity-0', 'scale-105');
+                    }
+                });
+
+                const current = heroSlides[heroIndex];
+                heroTag.textContent = current.tag;
+                heroTitle.textContent = current.title;
+                heroMeta.textContent = current.meta;
+
+                // Render animated progress bars
+                heroDotsContainer.innerHTML = heroSlides.map((_, idx) => `
+                    <button type="button" data-idx="${idx}" aria-label="Go to slide ${idx + 1}" class="h-1.5 rounded-full bg-cream/25 overflow-hidden cursor-pointer">
+                        <div class="h-full bg-gradient-to-r from-goldBright to-gold ${idx === heroIndex ? 'hero-progress-bar' : (idx < heroIndex ? 'w-full' : 'w-0')}"></div>
+                    </button>
+                `).join('');
+
+                heroDotsContainer.querySelectorAll('button').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        updateHeroSlide(parseInt(btn.dataset.idx, 10));
+                        resetHeroTimer();
+                    });
+                });
+            }
+
+            function resetHeroTimer() {
+                clearInterval(heroTimer);
+                heroTimer = setInterval(() => updateHeroSlide(heroIndex + 1), 6000);
+            }
+
+            document.getElementById('hero-prev').addEventListener('click', () => {
+                updateHeroSlide(heroIndex - 1);
+                resetHeroTimer();
+            });
+            document.getElementById('hero-next').addEventListener('click', () => {
+                updateHeroSlide(heroIndex + 1);
+                resetHeroTimer();
+            });
+
+            // Touch swipe support for Hero Slider
+            let heroTouchStartX = 0;
+            const heroSliderEl = document.getElementById('hero-slider');
+            heroSliderEl.addEventListener('touchstart', (e) => {
+                heroTouchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+            heroSliderEl.addEventListener('touchend', (e) => {
+                const delta = e.changedTouches[0].screenX - heroTouchStartX;
+                if (Math.abs(delta) > 45) {
+                    updateHeroSlide(delta < 0 ? heroIndex + 1 : heroIndex - 1);
+                    resetHeroTimer();
+                }
+            }, { passive: true });
+
+            /* -----------------------------------------------------------------
+               5. HORIZONTAL VISUAL GALLERY SLIDER
+            ----------------------------------------------------------------- */
+            const galleryTrack = document.getElementById('gallery-track');
+            function renderGallerySlider() {
+                galleryTrack.innerHTML = galleryMoments.map(item => `
+                    <div class="snap-start shrink-0 w-[82vw] sm:w-[46vw] lg:w-[31%] group relative rounded-[1.75rem] overflow-hidden border-2 border-gold/30 hover:border-goldBright transition-all duration-500 shadow-2xl aspect-[4/5]">
+                        <img src="${item.image}"
+                             onerror="this.onerror=null;this.src='${item.fallback}';"
+                             alt="${item.title}"
+                             loading="lazy"
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-espressoDark via-espressoDark/25 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6">
+                            <p class="text-[11px] uppercase tracking-widest text-goldBright font-semibold mb-1">${item.subtitle}</p>
+                            <h3 class="text-2xl font-serif font-semibold text-cream">${item.title}</h3>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            document.getElementById('gallery-prev').addEventListener('click', () => {
+                galleryTrack.scrollBy({ left: -380, behavior: 'smooth' });
+            });
+            document.getElementById('gallery-next').addEventListener('click', () => {
+                galleryTrack.scrollBy({ left: 380, behavior: 'smooth' });
+            });
+
+            /* -----------------------------------------------------------------
+               6. EVENT PACKAGES FILTER & DETAIL MODAL
+            ----------------------------------------------------------------- */
+            const portfolioGrid = document.getElementById('portfolio-grid');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+
+            function renderPortfolio(filter = 'all') {
+                const list = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+                portfolioGrid.innerHTML = '';
+
+                list.forEach(project => {
+                    const card = document.createElement('article');
+                    card.className = 'group cursor-pointer rounded-[1.75rem] bg-white border-2 border-gold/25 overflow-hidden hover:border-goldDeep hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-300 flex flex-col';
+                    card.setAttribute('tabindex', '0');
+                    card.setAttribute('role', 'button');
+
+                    card.innerHTML = `
+                        <div class="relative aspect-[4/3] overflow-hidden bg-espresso">
+                            <img src="${project.image}"
+                                 onerror="this.onerror=null;this.src='${project.fallback}';"
+                                 alt="${project.title}"
+                                 loading="lazy"
+                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-espressoDark/90 backdrop-blur-md border border-gold/45 text-[11px] font-semibold tracking-wider uppercase text-goldBright">
+                                ${project.categoryLabel}
+                            </span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between text-xs font-medium text-caramel mb-2">
+                                    <span>${project.location}</span>
+                                    <span>${project.guests}</span>
+                                </div>
+                                <h3 class="text-2xl font-serif font-bold text-espressoDark group-hover:text-goldDeep transition-colors">${project.title}</h3>
+                            </div>
+                            <div class="mt-5 pt-4 border-t border-champagne flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-cocoa group-hover:text-goldDeep transition-colors">
+                                <span>View Package Details</span>
+                                <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                                </svg>
+                            </div>
+                        </div>
+                    `;
+
+                    const openModal = () => openCaseModal(project);
+                    card.addEventListener('click', openModal);
+                    card.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(); }
+                    });
+                    portfolioGrid.appendChild(card);
+                });
+            }
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.className = 'filter-btn px-5 py-2.5 text-xs font-semibold uppercase tracking-wider rounded-full bg-cream text-cocoa border border-gold/40 hover:border-espresso transition-all';
+                    });
+                    btn.className = 'filter-btn px-5 py-2.5 text-xs font-semibold uppercase tracking-wider rounded-full bg-gradient-to-r from-espresso to-cocoa text-goldBright shadow-md transition-all';
+                    renderPortfolio(btn.dataset.filter);
+                });
+            });
+
+            const caseModal = document.getElementById('case-modal');
+            let activeConcept = null;
+
+            function openCaseModal(project) {
+                activeConcept = project;
+                const imgEl = document.getElementById('modal-image');
+                imgEl.src = project.image;
+                imgEl.alt = project.title;
+                imgEl.onerror = function () { this.onerror = null; this.src = project.fallback; };
+
+                document.getElementById('modal-category').textContent = project.categoryLabel;
+                document.getElementById('modal-meta').textContent = `${project.location} · ${project.guests} · ${project.year}`;
+                document.getElementById('modal-title').textContent = project.title;
+                document.getElementById('modal-desc').textContent = project.description;
+                document.getElementById('modal-highlights').innerHTML = project.metrics.map(m => `
+                    <div class="p-3.5 rounded-2xl bg-mahogany/70 border border-gold/25">
+                        <p class="text-[11px] uppercase tracking-wider text-champagne/65">${m.label}</p>
+                        <p class="text-sm font-bold text-goldBright mt-1">${m.value}</p>
+                    </div>
+                `).join('');
+
+                caseModal.classList.remove('hidden');
+                caseModal.classList.add('flex');
+                document.body.classList.add('overflow-hidden');
+            }
+
+            function closeCaseModal() {
+                caseModal.classList.add('hidden');
+                caseModal.classList.remove('flex');
+                document.body.classList.remove('overflow-hidden');
+            }
+
+            document.getElementById('modal-enquire-btn').addEventListener('click', () => {
+                if (activeConcept) {
+                    document.getElementById('event-type').value = activeConcept.categoryLabel;
+                    const notes = document.getElementById('event-notes');
+                    notes.value = `Interested in the "${activeConcept.title}" setup (${activeConcept.guests}).\n\nPlease share package details and availability for my event: `;
+                    closeCaseModal();
+                    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+                    setTimeout(() => notes.focus(), 500);
+                    showToast(`"${activeConcept.title}" added to your inquiry.`);
+                }
+            });
+
+            document.getElementById('close-modal-btn').addEventListener('click', closeCaseModal);
+            caseModal.addEventListener('click', (e) => { if (e.target === caseModal) closeCaseModal(); });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !caseModal.classList.contains('hidden')) closeCaseModal();
+            });
+
+            /* -----------------------------------------------------------------
+               7. INTERACTIVE SCOPE PLANNER (INR)
+            ----------------------------------------------------------------- */
+            const scopeState = { type: 'wedding', guests: 200, tier: 'curated' };
+            const typeBase = {
+                wedding: { perGuest: 1400, base: 80000, label: 'Wedding' },
+                corporate: { perGuest: 1100, base: 65000, label: 'Corporate Event' },
+                birthday: { perGuest: 850, base: 35000, label: 'Birthday Party' },
+                shradhho: { perGuest: 650, base: 25000, label: 'Shradhho Ceremony' }
+            };
+
+            const guestSlider = document.getElementById('guest-slider');
+            const guestInput = document.getElementById('guest-input');
+            const estBudget = document.getElementById('est-budget');
+            const estLeadtime = document.getElementById('est-leadtime');
+            const estTeam = document.getElementById('est-team');
+            const estTierBadge = document.getElementById('est-tier-badge');
+
+            function fmtCurrency(num) {
+                return '₹' + (Math.round(num / 5000) * 5000).toLocaleString('en-IN');
+            }
+
+            function updateEstimator() {
+                const cfg = typeBase[scopeState.type];
+                const mult = scopeState.tier === 'bespoke' ? 1.45 : 1.0;
+                const safeGuests = Math.max(10, scopeState.guests || 10);
+                const low = (cfg.base + safeGuests * cfg.perGuest) * mult;
+                const high = low * 1.3;
+
+                estBudget.textContent = `${fmtCurrency(low)} – ${fmtCurrency(high)}`;
+                estTierBadge.textContent = scopeState.tier === 'bespoke' ? 'Grand Signature' : 'Essential Elegance';
+
+                if (scopeState.type === 'shradhho') {
+                    estLeadtime.textContent = '2 – 7 Days';
+                } else if (safeGuests > 400 || scopeState.type === 'wedding') {
+                    estLeadtime.textContent = '1 – 3 Months';
+                } else {
+                    estLeadtime.textContent = '2 – 4 Weeks';
+                }
+
+                const crew = Math.max(3, Math.ceil(safeGuests / 45) + (scopeState.tier === 'bespoke' ? 2 : 1));
+                estTeam.textContent = `${crew} Coordinators`;
+            }
+
+            document.querySelectorAll('.scope-type-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.scope-type-btn').forEach(b => {
+                        b.className = 'scope-type-btn py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-medium bg-espressoDark/70 text-champagne border border-gold/25 hover:border-goldBright transition-all text-center';
+                    });
+                    btn.className = 'scope-type-btn py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-goldBright to-gold text-espressoDark shadow-lg transition-all text-center';
+                    scopeState.type = btn.dataset.type;
+                    updateEstimator();
+                });
+            });
+
+            document.querySelectorAll('.scope-tier-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.scope-tier-btn').forEach(b => {
+                        b.className = 'scope-tier-btn py-3.5 px-4 rounded-2xl text-sm font-medium bg-espressoDark/70 text-champagne border border-gold/25 hover:border-goldBright transition-all';
+                    });
+                    btn.className = 'scope-tier-btn py-3.5 px-4 rounded-2xl text-sm font-semibold bg-gradient-to-r from-goldBright to-gold text-espressoDark shadow-lg transition-all';
+                    scopeState.tier = btn.dataset.tier;
+                    updateEstimator();
+                });
+            });
+
+            // Sync slider -> number input
+            guestSlider.addEventListener('input', (e) => {
+                const val = parseInt(e.target.value, 10);
+                scopeState.guests = val;
+                guestInput.value = val;
+                updateEstimator();
+            });
+
+            // Sync number input -> slider (supports typing any count up to 5000)
+            guestInput.addEventListener('input', (e) => {
+                const raw = parseInt(e.target.value, 10);
+                if (!isNaN(raw) && raw > 0) {
+                    scopeState.guests = Math.min(raw, 5000);
+                    guestSlider.value = Math.min(Math.max(scopeState.guests, 30), 800);
+                    updateEstimator();
+                }
+            });
+
+            guestInput.addEventListener('blur', () => {
+                if (!guestInput.value || parseInt(guestInput.value, 10) < 10) {
+                    scopeState.guests = 10;
+                    guestInput.value = 10;
+                    guestSlider.value = 30;
+                    updateEstimator();
+                }
+            });
+
+            document.getElementById('apply-estimate-btn').addEventListener('click', () => {
+                const cfg = typeBase[scopeState.type];
+                document.getElementById('event-type').value = cfg.label;
+                const notes = document.getElementById('event-notes');
+                notes.value = `Event Scope Brief:\n• Category: ${cfg.label}\n• Estimated Guests: ${scopeState.guests} Guests\n• Grandeur Tier: ${estTierBadge.textContent}\n• Indicative Investment: ${estBudget.textContent}\n\nAdditional notes: `;
+                document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+                setTimeout(() => notes.focus(), 600);
+                showToast('Custom scope brief attached to inquiry.');
+            });
+
+            /* -----------------------------------------------------------------
+               8. INTERACTIVE TESTIMONIALS SLIDER
+            ----------------------------------------------------------------- */
+            const testiQuote = document.getElementById('testi-quote');
+            const testiAuthor = document.getElementById('testi-author');
+            const testiRole = document.getElementById('testi-role');
+            const testiDots = document.getElementById('testi-dots');
+            const testiContent = document.getElementById('testimonial-content');
+            let testiIndex = 0;
+
+            function renderTestimonial(index) {
+                testiIndex = (index + testimonials.length) % testimonials.length;
+                testiContent.classList.add('opacity-0');
+                setTimeout(() => {
+                    const t = testimonials[testiIndex];
+                    testiQuote.textContent = `"${t.quote}"`;
+                    testiAuthor.textContent = t.author;
+                    testiRole.textContent = t.role;
+                    testiDots.innerHTML = testimonials.map((_, idx) => `
+                        <button type="button" data-idx="${idx}" aria-label="Review ${idx + 1}" class="h-2 rounded-full transition-all ${idx === testiIndex ? 'w-7 bg-goldBright' : 'w-2 bg-gold/35 hover:bg-gold/70'}"></button>
+                    `).join('');
+                    testiDots.querySelectorAll('button').forEach(btn => {
+                        btn.addEventListener('click', () => renderTestimonial(parseInt(btn.dataset.idx, 10)));
+                    });
+                    testiContent.classList.remove('opacity-0');
+                }, 180);
+            }
+
+            document.getElementById('testi-prev').addEventListener('click', () => renderTestimonial(testiIndex - 1));
+            document.getElementById('testi-next').addEventListener('click', () => renderTestimonial(testiIndex + 1));
+            setInterval(() => renderTestimonial(testiIndex + 1), 7500);
+
+            /* -----------------------------------------------------------------
+               9. SCROLL REVEAL & ANIMATED COUNTERS (IntersectionObserver)
+            ----------------------------------------------------------------- */
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Trigger counters if present inside this section
+                        entry.target.querySelectorAll('.counter').forEach(counter => {
+                            if (counter.dataset.counted) return;
+                            counter.dataset.counted = 'true';
+                            const target = parseInt(counter.dataset.target, 10);
+                            const duration = 1400;
+                            const start = performance.now();
+                            function step(now) {
+                                const progress = Math.min((now - start) / duration, 1);
+                                const eased = 1 - Math.pow(1 - progress, 3);
+                                counter.textContent = Math.floor(eased * target);
+                                if (progress < 1) requestAnimationFrame(step);
+                                else counter.textContent = target;
+                            }
+                            requestAnimationFrame(step);
+                        });
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+            /* -----------------------------------------------------------------
+               10. COPY EMAIL, INQUIRY (GOOGLE SHEETS READY) & NEWSLETTER FORMS
+            ----------------------------------------------------------------- */
+            // Paste your deployed Google Apps Script Web App URL here to save entries to Google Sheets
+            const GOOGLE_SHEET_WEB_APP_URL = '';
+            // Business WhatsApp number (with country code, no '+' or spaces)
+            const WHATSAPP_NUMBER = '917980004682';
+
+            document.getElementById('whatsapp-form-btn').addEventListener('click', () => {
+                const name = document.getElementById('client-name').value.trim();
+                const phone = document.getElementById('client-phone').value.trim();
+                const eventType = document.getElementById('event-type').value;
+                const eventDate = document.getElementById('event-date').value || 'Not specified';
+                const notes = document.getElementById('event-notes').value.trim();
+
+                const messageLines = [
+                    'Hello Rithvi Event Management!',
+                    name ? `Name: ${name}` : '',
+                    phone ? `Phone: ${phone}` : '',
+                    `Event Category: ${eventType}`,
+                    `Preferred Date: ${eventDate}`,
+                    notes ? `Details: ${notes}` : 'I would like to discuss an upcoming event.'
+                ].filter(Boolean);
+
+                const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(messageLines.join('\n'))}`;
+                window.open(url, '_blank', 'noopener,noreferrer');
+            });
+
+            document.getElementById('copy-email-btn').addEventListener('click', () => {
+                const temp = document.createElement('textarea');
+                temp.value = 'hello@rithvievents.com';
+                temp.style.position = 'fixed';
+                temp.style.opacity = '0';
+                document.body.appendChild(temp);
+                temp.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('Email copied: hello@rithvievents.com');
+                } catch (err) {
+                    showToast('Email: hello@rithvievents.com');
+                }
+                document.body.removeChild(temp);
+            });
+
+            document.getElementById('inquiry-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const submitBtn = document.getElementById('inquiry-submit-btn');
+                const originalText = submitBtn.textContent;
+                const name = document.getElementById('client-name').value.trim();
+
+                const formData = new FormData();
+                formData.append('timestamp', new Date().toLocaleString('en-IN'));
+                formData.append('name', name);
+                formData.append('phone', document.getElementById('client-phone').value.trim());
+                formData.append('eventType', document.getElementById('event-type').value);
+                formData.append('eventDate', document.getElementById('event-date').value || 'Not specified');
+                formData.append('notes', document.getElementById('event-notes').value.trim());
+
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Sending Inquiry...';
+
+                try {
+                    if (GOOGLE_SHEET_WEB_APP_URL) {
+                        await fetch(GOOGLE_SHEET_WEB_APP_URL, {
+                            method: 'POST',
+                            mode: 'no-cors',
+                            body: formData
+                        });
+                    }
+                    showToast(`Thank you, ${name || 'guest'}! Rithvi Event Management will contact you shortly.`);
+                    e.target.reset();
+                } catch (err) {
+                    showToast('Could not submit right now. Please try again or reach us directly.');
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalText;
+                }
+            });
+
+            document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                showToast('Thank you for subscribing to Rithvi Event Management updates.');
+                e.target.reset();
+            });
+
+            /* -----------------------------------------------------------------
+               11. INITIALIZE ALL COMPONENTS
+            ----------------------------------------------------------------- */
+            buildHeroSlider();
+            resetHeroTimer();
+            renderGallerySlider();
+            renderPortfolio('all');
+            updateEstimator();
+            renderTestimonial(0);
+        })();
+    </script>
+</div>
